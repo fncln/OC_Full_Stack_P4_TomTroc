@@ -20,7 +20,7 @@
 <?php else : ?>
         <ul class="conversation-list">
 <?php foreach ($conversations as $conversation) : ?>
-<?php $isActive = $contact !== null && $conversation->getContactId() === $contact->getId(); ?>
+<?php $isActive = $conversation->getContactId() === $contact->getId(); ?>
             <li class="conversation-list__item<?= $isActive ? ' is-active' : '' ?>">
                 <a class="conversation"
                    href="<?= $this->escape($this->url('/messages/' . $conversation->getContactId())) ?>"
@@ -80,12 +80,12 @@
             <label class="sr-only" for="message-content">Votre message à <?= $this->escape($contact->getUsername()) ?></label>
             <textarea class="form__input thread__input" id="message-content" name="content" rows="2"
                       maxlength="2000" placeholder="Tapez votre message ici" required
-<?php if ($error !== '') : ?>
+<?php if (strlen($error) > 0) : ?>
                       aria-invalid="true" aria-describedby="message-content-error"
 <?php endif; ?>
                       ><?= $this->escape($content) ?></textarea>
             <button class="btn btn--primary" type="submit">Envoyer</button>
-<?php if ($error !== '') : ?>
+<?php if (strlen($error) > 0) : ?>
             <p class="form__error" id="message-content-error"><?= $this->escape($error) ?></p>
 <?php endif; ?>
         </form>

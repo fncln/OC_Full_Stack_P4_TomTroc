@@ -27,7 +27,7 @@ final class MessageController extends AbstractController
         $user = $this->requireLogin();
         $conversations = (new MessageManager())->findConversations($user->getId());
 
-        if ($conversations !== []) {
+        if (count($conversations) > 0) {
             $this->redirect('/messages/' . $conversations[0]->getContactId());
         }
 
@@ -69,7 +69,7 @@ final class MessageController extends AbstractController
         $content = $this->readPostText('content');
         $error = $this->validateContent($content);
 
-        if ($error !== '') {
+        if (strlen($error) > 0) {
             $this->renderMessaging($user, $contact, $content, $error);
 
             return;
@@ -136,7 +136,7 @@ final class MessageController extends AbstractController
         $messageManager = new MessageManager();
         $messages = [];
 
-        if ($contact !== null) {
+        if ($contact instanceof User) {
             // Ouvrir le fil de discussion, c'est lire les messages reçus : on le fait avant de compter les non lus
             $messageManager->markAsRead($user->getId(), $contact->getId());
             $messages = $messageManager->findThread($user->getId(), $contact->getId());

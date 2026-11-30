@@ -25,7 +25,7 @@ final class MemberController extends AbstractController
     {
         $currentUser = $this->currentUser();
 
-        if ($currentUser !== null && $currentUser->getId() === $id) {
+        if ($currentUser?->getId() === $id) {
             $this->redirect('/account');
         }
 

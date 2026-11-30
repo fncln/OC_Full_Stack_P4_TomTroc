@@ -93,6 +93,6 @@ final class Message
      */
     public function isRead(): bool
     {
-        return $this->readAt !== null;
+        return $this->readAt instanceof DateTimeImmutable;
     }
 }

@@ -41,7 +41,8 @@
                 <span class="sr-only"> : voir son profil</span>
             </a>
         </p>
-<?php if ($currentUser === null || $currentUser->getId() !== $book->getUserId()) : ?>
+<?php $isOwner = $currentUser?->getId() === $book->getUserId(); ?>
+<?php if ($isOwner === false) : ?>
         <a class="btn btn--primary" href="<?= $this->escape($this->url('/messages/' . $book->getUserId())) ?>">Envoyer un message</a>
 <?php endif; ?>
     </div>

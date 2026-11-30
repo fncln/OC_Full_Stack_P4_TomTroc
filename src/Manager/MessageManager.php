@@ -156,7 +156,7 @@ final class MessageManager
         $message->setSentAt(new DateTimeImmutable((string) $row['sent_at']));
 
         // read_at vaut null tant que le message n'est pas lu
-        if ($row['read_at'] !== null) {
+        if (is_string($row['read_at'])) {
             $message->setReadAt(new DateTimeImmutable((string) $row['read_at']));
         }
 
