@@ -24,7 +24,7 @@ return [
     ['GET', '/books/{id}/delete', BookController::class, 'confirmDelete'],
     ['POST', '/books/{id}/delete', BookController::class, 'delete'],
     ['GET', '/members/{id}', MemberController::class, 'show'],
-        ['GET', '/messages', MessageController::class, 'index'],
+    ['GET', '/messages', MessageController::class, 'index'],
     ['GET', '/messages/{id}', MessageController::class, 'show'],
     ['POST', '/messages/{id}', MessageController::class, 'send'],
     ['GET', '/register', AuthController::class, 'showRegister'],

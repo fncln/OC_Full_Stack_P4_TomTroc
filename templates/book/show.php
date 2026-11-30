@@ -20,7 +20,7 @@
     <div class="book-detail__media">
         <img class="book-detail__image"
              src="<?= $this->escape($this->bookImageUrl($book->getImage())) ?>"
-             width="720" height="863" alt="<?= $book->hasImage() ? 'Couverture du livre' . $this->escape($book->getTitle()) : '' ?>">
+             width="720" height="863" alt="<?= $book->hasImage() ? 'Couverture du livre ' . $this->escape($book->getTitle()) : '' ?>">
     </div>
     <div class="book-detail__content">
         <h1 class="book-detail__title"><?= $this->escape($book->getTitle()) ?></h1>
@@ -35,7 +35,7 @@
         <h2 class="label-title book-detail__owner-label">Propriétaire</h2>
         <p class="owner-chip">
             <a class="owner-chip__link" href="<?= $this->escape($this->url('/members/' . $book->getUserId())) ?>">
-                <img class="owner-chip__avatar" src="<?= $this->escape($this->avatarurl($book->getOwnerAvatar())) ?>"
+                <img class="owner-chip__avatar" src="<?= $this->escape($this->avatarUrl($book->getOwnerAvatar())) ?>"
                     width="48" height="48" alt="">
                 <span class="owner-chip__name"><?= $this->escape($book->getOwnerUsername()) ?></span>
                 <span class="sr-only"> : voir son profil</span>
