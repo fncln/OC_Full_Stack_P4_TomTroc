@@ -52,8 +52,9 @@ if ($hasError) {
            aria-describedby="<?= $this->escape(implode(' ', $describedBy)) ?>"
 <?php endif; ?>
 <?php if ($isRequired) : ?>
-           required>
+           required
 <?php endif; ?>
+    >
 <?php if ($hasHint) : ?>
     <p class="form__hint" id="<?= $this->escape($id) ?>-hint"><?= $this->escape($hintMessage) ?></p>
 <?php endif; ?>
