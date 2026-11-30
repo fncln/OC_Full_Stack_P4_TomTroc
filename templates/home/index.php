@@ -17,7 +17,7 @@
             <a class="btn btn--primary" href="<?= $this->escape($this->url('/books')) ?>">Découvrir</a>
         </div>
         <figure class="hero__figure">
-            <img class="hero__image" src="<?= $this->escape($this->url('/assets/img/hamza-nouasria-KXrvPthkmYQ-unsplash 1@2x.jpg')) ?>"
+            <img class="hero__image" src="<?= $this->escape($this->url('/assets/img/hamza-nouasria-KXrvPthkmYQ-unsplash%201@2x.jpg')) ?>"
                  width="404" height="539"
                  alt="Un lecteur assis à l'entrée d'une librairie, entouré de piles de livres">
             <figcaption class="hero__credit">Hamza</figcaption>
@@ -64,7 +64,7 @@
 </section>
 
 <div class="band">
-    <img class="band__image" src="<?= $this->escape($this->url('/assets/img/clay-banks-4uH8rdyEbH4-unsplash 1.jpg')) ?>"
+    <img class="band__image" src="<?= $this->escape($this->url('/assets/img/clay-banks-4uH8rdyEbH4-unsplash%201.jpg')) ?>"
          width="1440" height="230" alt="">
 </div>
 
