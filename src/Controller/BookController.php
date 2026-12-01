@@ -74,7 +74,8 @@ final class BookController extends AbstractController
 
         return '';
     }
-/**
+
+    /**
      * Affiche le formulaire d'ajout d'un livre (réservé aux membres connectés).
      */
     public function create(): void

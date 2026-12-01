@@ -24,17 +24,10 @@
                 <li>
                     <a class="site-nav__link<?= $activePage === 'books' ? ' is-active' : '' ?>"
                        href="<?= $this->escape($this->url('/books')) ?>"
-                       <?= $activePage === 'books' ? 'aria-current="page"' : '' ?>>Nos livres à l'échange</a>
+                       <?= $activePage === 'books' ? 'aria-current="page"' : '' ?>>Nos livres à l’échange</a>
                 </li>
             </ul>
             <ul class="site-nav__list site-nav__list--member">
-<?php if ($currentUser === null) : ?>
-                <li>
-                    <a class="site-nav__link<?= $activePage === 'login' ? ' is-active' : '' ?>"
-                       href="<?= $this->escape($this->url('/login')) ?>"
-                       <?= $activePage === 'login' ? 'aria-current="page"' : '' ?>>Connexion</a>
-                </li>
-<?php else : ?>
                 <li>
                     <a class="site-nav__link site-nav__link--messages<?= $activePage === 'messages' ? ' is-active' : '' ?>"
                        href="<?= $this->escape($this->url('/messages')) ?>"
@@ -46,6 +39,13 @@
                        href="<?= $this->escape($this->url('/account')) ?>"
                        <?= $activePage === 'account' ? 'aria-current="page"' : '' ?>>Mon compte</a>
                 </li>
+<?php if ($currentUser === null) : ?>
+                <li>
+                    <a class="site-nav__link<?= $activePage === 'login' ? ' is-active' : '' ?>"
+                       href="<?= $this->escape($this->url('/login')) ?>"
+                       <?= $activePage === 'login' ? 'aria-current="page"' : '' ?>>Connexion</a>
+                </li>
+<?php else : ?>
                 <li>
                     <form action="<?= $this->escape($this->url('/logout')) ?>" method="post">
                         <button class="site-nav__link site-nav__button" type="submit">Déconnexion</button>

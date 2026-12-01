@@ -66,7 +66,6 @@ final class AuthController extends AbstractController
         }
 
         Session::login($userId);
-        Session::addFlash('success', 'Bienvenue sur Tom Troc, votre compte a bien été créé.');
         $this->redirect('/');
     }
 
@@ -105,7 +104,6 @@ final class AuthController extends AbstractController
         }
 
         Session::login($user->getId());
-        Session::addFlash('success', 'Vous êtes bien connecté.');
         $this->redirect('/');
     }
 
@@ -115,7 +113,6 @@ final class AuthController extends AbstractController
     public function logout(): void
     {
         Session::logout();
-        Session::addFlash('success', 'Vous avez bien été déconnecté.');
         $this->redirect('/');
     }
 

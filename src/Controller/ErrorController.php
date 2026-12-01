@@ -20,7 +20,7 @@ final class ErrorController extends AbstractController
         $this->render('error/404', ['title' => 'Page introuvable'], 404);
     }
 
-     /**
+    /**
      * Page affichée quand le membre n'a pas le droit d'accéder à la page (ex. le livre d'un autre membre).
      */
     public function forbidden(): void

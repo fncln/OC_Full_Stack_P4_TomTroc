@@ -131,7 +131,7 @@ final class Book
     {
         $this->ownerUsername = $ownerUsername;
     }
-    
+
     /**
      * Nom du fichier de la photo de profil du propriétaire, ou null s'il n'en a pas.
      */
@@ -168,14 +168,6 @@ final class Book
     public function hasImage(): bool
     {
         return strlen((string) $this->image) > 0;
-    }
-
-    /**
-     * Indique si le livre est disponible à l'échange.
-     */
-    public function isAvailable(): bool
-    {
-        return $this->status === self::STATUS_AVAILABLE;
     }
 
     /**

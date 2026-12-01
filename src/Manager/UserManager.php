@@ -39,7 +39,7 @@ final class UserManager
 
     /**
      * Indique si ce pseudo est déjà utilisé par un membre.
-     * 
+     *
      * @param int $exceptUserId Membre à ignorer (le membre connecté qui modifie son profil) ; 0 pour n'ignorer personne
      */
     public function isUsernameTaken(string $username, int $exceptUserId = 0): bool
@@ -52,7 +52,7 @@ final class UserManager
 
     /**
      * Indique si cette adresse email est déjà utilisée par un membre.
-     * 
+     *
      * @param int $exceptUserId Membre à ignorer (le membre connecté qui modifie son profil) ; 0 pour n'ignorer personne
      */
     public function isEmailTaken(string $email, int $exceptUserId = 0): bool

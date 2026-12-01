@@ -35,8 +35,10 @@
         <h2 class="label-title book-detail__owner-label">Propriétaire</h2>
         <p class="owner-chip">
             <a class="owner-chip__link" href="<?= $this->escape($this->url('/members/' . $book->getUserId())) ?>">
-                <img class="owner-chip__avatar" src="<?= $this->escape($this->avatarUrl($book->getOwnerAvatar())) ?>"
-                    width="48" height="48" alt="">
+                <span class="owner-chip__photo">
+                    <img class="owner-chip__avatar" src="<?= $this->escape($this->avatarUrl($book->getOwnerAvatar())) ?>"
+                        width="48" height="48" alt="">
+                </span>
                 <span class="owner-chip__name"><?= $this->escape($book->getOwnerUsername()) ?></span>
                 <span class="sr-only"> : voir son profil</span>
             </a>

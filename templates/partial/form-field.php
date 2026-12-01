@@ -9,7 +9,8 @@
  * @var string $type         "text" (par défaut), "email" ou "password"
  * @var string $value        Valeur remise dans le champ après une erreur (ignorée pour un mot de passe)
  * @var string $error        Message d'erreur (vide quand le champ est valide)
- * @var string $hint         Texte d'aide affiché sous le champ (facultatif)
+ * @var string $hint         Texte d'aide lu par les lecteurs d'écran, invisible à l'écran (facultatif)
+ * @var string $placeholder  Texte affiché dans le champ vide (facultatif)
  * @var bool   $required     Champ obligatoire (par défaut : oui)
  * @var string $autocomplete Aide du navigateur pour remplir le champ (ex. "email", "new-password")
  */
@@ -42,6 +43,9 @@ if ($hasError) {
 <?php else : ?>
            value="<?= $this->escape($fieldValue) ?>"
 <?php endif; ?>
+<?php if (isset($placeholder)) : ?>
+           placeholder="<?= $this->escape($placeholder) ?>"
+<?php endif; ?>
 <?php if (isset($autocomplete)) : ?>
            autocomplete="<?= $this->escape($autocomplete) ?>"
 <?php endif; ?>
@@ -56,7 +60,7 @@ if ($hasError) {
 <?php endif; ?>
     >
 <?php if ($hasHint) : ?>
-    <p class="form__hint" id="<?= $this->escape($id) ?>-hint"><?= $this->escape($hintMessage) ?></p>
+    <p class="sr-only" id="<?= $this->escape($id) ?>-hint"><?= $this->escape($hintMessage) ?></p>
 <?php endif; ?>
 <?php if ($hasError) : ?>
     <p class="form__error" id="<?= $this->escape($id) ?>-error"><?= $this->escape($errorMessage) ?></p>

@@ -28,7 +28,13 @@
     text-decoration: underline;
 }
 
+/* Cadre de la photo : il servira à la teinter en vert au survol */
+.owner-chip__photo {
+    display: block;
+}
+
 .owner-chip__avatar {
+    display: block;
     width: 48px;
     height: 48px;
     border-radius: 50%;

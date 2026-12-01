@@ -30,7 +30,7 @@ $describe = static fn (string $field): string => isset($errors[$field])
             <label class="link" for="book-image"><?= $isEdit ? 'Modifier la photo' : 'Ajouter une photo' ?></label>
             <input id="book-image" type="file" name="image" accept="image/jpeg,image/png,image/webp"
                    aria-describedby="book-image-hint<?= isset($errors['image']) ? ' book-image-error' : '' ?>">
-            <p class="form__hint" id="book-image-hint">JPEG, PNG ou WebP, 2 Mo au maximum.</p>
+            <p class="sr-only" id="book-image-hint">JPEG, PNG ou WebP, 2 Mo au maximum.</p>
 <?php if (isset($errors['image'])) : ?>
             <p class="form__error" id="book-image-error"><?= $this->escape($errors['image']) ?></p>
 <?php endif; ?>

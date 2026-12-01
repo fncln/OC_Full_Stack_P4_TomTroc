@@ -39,7 +39,7 @@ final class MemberController extends AbstractController
 
         $this->render('member/show', [
             'title' => 'Profil de ' . $member->getUsername(),
-            'activePage' => 'books',
+            'activePage' => 'account',
             'member' => $member,
             'books' => (new BookManager())->findByUserId($member->getId()),
         ]);

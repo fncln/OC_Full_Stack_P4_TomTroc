@@ -87,12 +87,4 @@ final class Message
     {
         $this->readAt = $readAt;
     }
-
-    /**
-     * Indique si le destinataire a lu le message.
-     */
-    public function isRead(): bool
-    {
-        return $this->readAt instanceof DateTimeImmutable;
-    }
 }

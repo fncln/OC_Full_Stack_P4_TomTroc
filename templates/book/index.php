@@ -9,7 +9,7 @@
 ?>
 <div class="page-books container">
     <div class="page-books__header">
-        <h1 class="page-title">Nos livres à l'échange</h1>
+        <h1 class="page-title">Nos livres à l’échange</h1>
         <form class="search" action="<?= $this->escape($this->url('/books')) ?>" method="get" role="search">
             <label class="sr-only" for="search-books">Rechercher un livre</label>
             <button class="search__button" type="submit">

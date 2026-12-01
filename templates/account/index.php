@@ -60,6 +60,7 @@ $bookCount = count($books);
                     'type' => 'password',
                     'required' => false,
                     'hint' => 'Laissez vide pour conserver votre mot de passe actuel.',
+                    'placeholder' => '•••••••••',
                     'error' => $errors['password'] ?? '',
                     'autocomplete' => 'new-password',
                 ]) ?>

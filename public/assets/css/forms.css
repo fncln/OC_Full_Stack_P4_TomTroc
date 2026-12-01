@@ -108,12 +108,42 @@
 
 /* ---- Messages d'alerte (erreur de connexion, confirmation...) --------------- */
 
+/* Pop-up : placé sous le header, à droite, par-dessus la page (le contenu ne bouge pas) */
 .flashes {
-    padding-top: 24px;
+    position: fixed;
+    top: calc(var(--header-height) + 16px);
+    right: 24px;
+    z-index: 10;
+    width: min(100% - 48px, 360px);
+    /* La zone du pop-up ne bloque pas les clics sur la page */
+    pointer-events: none;
 }
 
 .flashes .alert + .alert {
     margin-top: 12px;
+}
+
+.flashes .alert {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    pointer-events: auto;
+}
+
+/* La confirmation s'efface après 5 secondes */
+.flashes .alert--success {
+    animation: alert-hide 0.5s ease 5s forwards;
+}
+
+/* Au survol, le décompte est en pause : on a le temps de lire */
+.flashes .alert--success:hover {
+    animation-play-state: paused;
+}
+
+/* visibility: hidden : le message effacé ne reçoit plus les clics et n'est plus lu */
+@keyframes alert-hide {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
 }
 
 .alert {

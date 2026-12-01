@@ -34,7 +34,6 @@
     <link rel="stylesheet" href="<?= $this->escape($this->url('/assets/css/book-form.css')) ?>">
     <link rel="stylesheet" href="<?= $this->escape($this->url('/assets/css/book-owner.css')) ?>">
     <link rel="stylesheet" href="<?= $this->escape($this->url('/assets/css/messaging.css')) ?>">
-
 </head>
 <body>
 <a class="skip-link" href="#content">Aller au contenu</a>

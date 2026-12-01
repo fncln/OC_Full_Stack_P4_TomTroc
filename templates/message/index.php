@@ -20,7 +20,7 @@
 <?php else : ?>
         <ul class="conversation-list">
 <?php foreach ($conversations as $conversation) : ?>
-<?php $isActive = $conversation->getContactId() === $contact->getId(); ?>
+<?php $isActive = $conversation->getContactId() === $contact?->getId(); ?>
             <li class="conversation-list__item<?= $isActive ? ' is-active' : '' ?>">
                 <a class="conversation"
                    href="<?= $this->escape($this->url('/messages/' . $conversation->getContactId())) ?>"

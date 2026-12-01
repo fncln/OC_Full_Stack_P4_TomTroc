@@ -34,7 +34,7 @@ final class View
     {
         // Valeurs par défaut, remplacées par celles données par le contrôleur
         $data = array_merge(
-            ['title' => 'Tom Troc', 'activePage' => '', 'currentUser' => null, 'flashes' => [], 'unreadCount' => 0], 
+            ['title' => 'Tom Troc', 'activePage' => '', 'currentUser' => null, 'flashes' => [], 'unreadCount' => 0],
             $data
         );
 
@@ -159,9 +159,9 @@ final class View
     }
 
     /**
-     * Génère l'URL d'un fichier asset (image, CSS, JS) en ciblant 
+     * Génère l'URL d'un fichier asset (image, CSS) en ciblant
      * automatiquement le dossier 'assets/' situé dans le dossier public.
-     * 
+     *
      * @param string $path Le chemin relatif du fichier à partir du dossier assets
      * @return string L'URL complète de la ressource
      */

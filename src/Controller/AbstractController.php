@@ -133,7 +133,6 @@ abstract class AbstractController
         $user = $this->currentUser();
 
         if ($user === null) {
-            Session::addFlash('error', 'Veuillez vous connecter pour accéder à cette page.');
             $this->redirect('/login');
         }
 
