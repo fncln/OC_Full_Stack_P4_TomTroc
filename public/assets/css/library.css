@@ -1,7 +1,5 @@
 /* ==========================================================================
-   Tom Troc - tableau de la bibliothèque (page "Mon compte" et profil public)
-   Mesures de la maquette : lignes de 130 px, photo de 78 px, première colonne
-   alignée à 66 px du bord de la carte.
+   Tom Troc - bibliothèque d'un membre (pages "Mon compte" et profil public)
    ========================================================================== */
 
 .library {
@@ -9,7 +7,7 @@
     flex-direction: column;
 }
 
-/* Bouton "Ajouter un livre" : sous le tableau, à droite (la maquette n'a pas de bouton : le tableau reste à sa place) */
+/* Placé sous le tableau : ce bouton n'est pas sur la maquette, le tableau garde sa place */
 .library__add {
     align-self: flex-end;
     margin-top: 24px;
@@ -23,7 +21,7 @@
     text-align: center;
 }
 
-/* ---- Carte blanche autour du tableau ----------------------------------------- */
+/* ---- Tableau dans sa carte blanche --------------------------------------- */
 
 .table-card {
     flex: 1;
@@ -41,11 +39,10 @@
     text-align: left;
 }
 
-/* ---- En-tête : Inter SemiBold 8 px en majuscules, espacement des lettres de 8 % -- */
+/* ---- En-tête et largeur des colonnes ------------------------------------- */
 
 .table th {
-    /* En-tête de 61 px : la première ligne commence à 854 px de la carte, comme sur la maquette */
-    padding: 33px 0 17px;
+    padding: 33px 0 9px;
     color: var(--color-text);
     font-size: 0.5rem;
     font-weight: 600;
@@ -55,7 +52,7 @@
     vertical-align: top;
 }
 
-/* Largeurs des colonnes (carte de 1140 px). La description prend la place restante. */
+/* La colonne "Description" (la 4e) prend la place restante */
 .table--library th:nth-child(1) {
     width: 224px;
     padding-left: 66px;
@@ -77,7 +74,7 @@
     width: 201px;
 }
 
-/* ---- Lignes : 130 px de haut, une sur deux grise ----------------------------- */
+/* ---- Lignes -------------------------------------------------------------- */
 
 .table td {
     height: 130px;
@@ -90,14 +87,23 @@
     padding-left: 66px;
 }
 
-/* Trait fin en haut de chaque ligne, dessiné à l'intérieur pour ne pas changer la hauteur de 130 px */
+/* Première ligne : 138 px de haut, la photo à 26 px du haut */
+.table tbody tr:first-child td {
+    height: 138px;
+    padding-bottom: 8px;
+}
+
+/* Trait dessiné à l'intérieur de la ligne : il ne change pas sa hauteur */
 .table tbody td {
     box-shadow: inset 0 1px 0 var(--color-border);
 }
 
+/* Une ligne sur deux est grise */
 .table tbody tr:nth-child(even) {
     background-color: var(--color-field);
 }
+
+/* ---- Contenu des cellules ------------------------------------------------ */
 
 .table__cover {
     width: 78px;
@@ -114,7 +120,7 @@
     text-decoration: underline;
 }
 
-/* Description : Inter Italic 12 px, 128 px de large, 4 lignes au maximum puis "…" */
+/* Quatre lignes au maximum, puis "…" */
 .table__description {
     display: -webkit-box;
     max-width: 128px;
@@ -125,17 +131,8 @@
     line-clamp: 4;
 }
 
-/* "Éditer" puis "Supprimer", 30 px entre les deux */
+/* Liens "Éditer" et "Supprimer" */
 .table__actions {
     display: flex;
     gap: 30px;
-}
-
-/* Étiquette "disponible" / "non dispo." dans le tableau : plus petite que sur les cartes
-   (Inter Medium 8,9 px, 13 px de marge sur les côtés) */
-.table .tag {
-    padding: 3.7px 13.3px;
-    font-size: 0.5547rem;
-    font-weight: 500;
-    line-height: normal;
 }

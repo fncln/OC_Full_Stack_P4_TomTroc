@@ -2,13 +2,12 @@
    Tom Troc - header et footer (présents sur toutes les pages)
    ========================================================================== */
 
-/* ---- Header ------------------------------------------------------------- */
+/* ---- Header : logo et menu ----------------------------------------------- */
 
 .site-header {
     background-color: var(--color-header);
 }
 
-/* Logo à gauche, menu à sa suite, le tout centré verticalement dans les 80 px du header */
 .site-header__inner {
     display: flex;
     align-items: center;
@@ -18,7 +17,6 @@
 .site-header__logo {
     display: block;
     flex-shrink: 0;
-    /* Écart de 78 px entre le logo et le premier lien */
     margin-right: 78px;
 }
 
@@ -27,11 +25,16 @@
     height: 51px;
 }
 
-/* Menu : Inter Regular 14 px, gris foncé, espacement des lettres de 2 % */
+/* Le menu occupe la place restante à droite du logo */
+.site-nav {
+    display: flex;
+    flex: 1;
+    align-items: center;
+}
+
 .site-nav__list {
     display: flex;
     align-items: center;
-    /* Écart de 44 px entre deux liens (de la fin d'un texte au début du suivant) */
     gap: 44px;
 }
 
@@ -42,62 +45,35 @@
     text-decoration: none;
 }
 
-.site-nav__link:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
-
-/* Lien de la page affichée : Inter SemiBold */
+/* Lien survolé ou page affichée : Inter SemiBold */
+.site-nav__link:hover,
 .site-nav__link.is-active {
     font-weight: 600;
 }
 
-/* ---- Footer ------------------------------------------------------------- */
+/* ---- Header : liens du membre -------------------------------------------- */
 
-.site-footer {
-    flex-shrink: 0;
-    background-color: var(--color-white);
-}
-
-/* Trois textes puis le logo, alignés à droite, sur 61 px de haut */
-.site-footer__inner {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 40px;
-    min-height: var(--footer-height);
-    padding: 0 47px;
-    color: var(--color-text);
-    font-size: 0.75rem;
-    font-weight: 300;
-    line-height: 15px;
-}
-
-.site-footer__logo {
-    width: 22px;
-    height: 18px;
-}
-
-
-/* ---- Liens du membre (Messagerie, Mon compte, Déconnexion ou Connexion) ----- */
-
-/* Le menu occupe la place restante : le groupe du membre est poussé à droite */
-.site-nav {
-    display: flex;
-    flex: 1;
-    align-items: center;
-}
-
-/* Trait vertical gris clair (19 px de haut), puis 58 px avant le lien */
+/* Groupe poussé à droite, précédé d'un trait vertical */
 .site-nav__list--member {
-    /* 58 px entre les liens du membre (le plus grand écart de la maquette) */
     gap: 58px;
     margin-left: auto;
     padding: 1px 0 1px 58px;
-    border-left: 1px solid #e5e3e0;
+    border-left: 1px solid var(--color-separator);
 }
 
-/* "Déconnexion" est un bouton (formulaire POST) qui doit ressembler aux autres liens */
+/* Dernier lien : place réservée à "Connexion". "Déconnexion", plus long, déborde vers la gauche :
+   les autres liens ne bougent pas, que le visiteur soit connecté ou non */
+.site-nav__list--member li:last-child {
+    display: flex;
+    justify-content: flex-end;
+    width: 73px;
+}
+
+/* "Déconnexion" est un bouton (formulaire POST) qui ressemble aux autres liens */
+.site-nav__list--member form {
+    margin: 0;
+}
+
 .site-nav__button {
     display: block;
     padding: 0;
@@ -108,20 +84,13 @@
     cursor: pointer;
 }
 
-/* Le formulaire ne doit pas ajouter de marge autour du bouton */
-.site-nav__list--member form {
-    margin: 0;
-}
-
-/* ---- Icônes devant "Messagerie" et "Mon compte" ------------------------------ */
-
+/* Icônes de "Messagerie" et "Mon compte" : décoratives, le texte du lien suffit */
 .site-nav__link--messages,
 .site-nav__link--account {
-    display: inline-flex;
+    display: flex;
     align-items: center;
 }
 
-/* L'icône est une image décorative d'arrière-plan : le texte du lien suffit aux lecteurs d'écran */
 .site-nav__link--messages::before,
 .site-nav__link--account::before {
     content: "";
@@ -129,7 +98,6 @@
     background: no-repeat center / contain;
 }
 
-/* Bulle de message : 15 x 14 px, à 4 px du texte */
 .site-nav__link--messages::before {
     width: 15px;
     height: 14px;
@@ -137,7 +105,6 @@
     background-image: url("../img/icon-messagerie.svg");
 }
 
-/* Silhouette : 10 x 13 px, à 5 px du texte */
 .site-nav__link--account::before {
     width: 10px;
     height: 13px;
@@ -145,16 +112,14 @@
     background-image: url("../img/icon-account.svg");
 }
 
-/* ---- Pastille du nombre de messages non lus --------------------------------- */
-
-/* Pastille gris foncé de 15 px de haut, chiffre Inter Bold 8,25 px de la couleur du header */
+/* Pastille du nombre de messages non lus (menu et messagerie) */
 .badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-width: 10.5px;
     height: 15px;
-    margin-left: 5px;
+    margin-left: 2px;
     padding: 0 3px;
     border-radius: 6.75px;
     background-color: var(--color-text);
@@ -162,4 +127,31 @@
     font-size: 0.515625rem;
     font-weight: 700;
     line-height: 1;
+}
+
+/* ---- Footer -------------------------------------------------------------- */
+
+.site-footer {
+    flex-shrink: 0;
+    background-color: var(--color-white);
+}
+
+/* Sur 1440 px, le logo finit à 46 px du bord droit. Sur un écran plus large, le footer suit
+   le centre de la page, comme le header ("50% - 720px" = la place ajoutée de chaque côté) */
+.site-footer__inner {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 40px;
+    min-height: var(--footer-height);
+    padding: 0 max(10px, calc(50% - 720px + 46px)) 0 24px;
+    color: var(--color-text);
+    font-size: 0.75rem;
+    font-weight: 300;
+    line-height: 15px;
+}
+
+.site-footer__logo {
+    width: 22px;
+    height: 18px;
 }

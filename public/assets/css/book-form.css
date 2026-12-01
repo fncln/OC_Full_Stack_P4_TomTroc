@@ -1,13 +1,13 @@
 /* ==========================================================================
-   Tom Troc - ajout et modification d'un livre, suppression (version desktop)
-   Grande carte blanche de 1140 px : photo de 488 px à gauche, champs de 435 px à droite.
+   Tom Troc - ajout, modification et suppression d'un livre
+   Grande carte blanche : photo à gauche, champs à droite.
    ========================================================================== */
 
 .book-form-page {
-    padding: 40px 0 80px;
+    padding: 38px 0 92px;
 }
 
-/* "← retour" : Inter Regular 14 px, gris, flèche de 9 x 8 px à 3 px du texte */
+/* Lien "retour", précédé de la flèche de la maquette */
 .back-link {
     display: inline-flex;
     align-items: center;
@@ -25,13 +25,8 @@
     background: url("../img/icon-arrow-back.svg") no-repeat center / contain;
 }
 
-/* Le "←" écrit dans la page est remplacé par l'icône de la maquette */
-.back-link [aria-hidden="true"] {
-    display: none;
-}
-
 .book-form-page .page-title {
-    margin-top: 23px;
+    margin-top: 22px;
 }
 
 .book-form {
@@ -44,13 +39,8 @@
     background-color: var(--color-white);
 }
 
-/* ---- Colonne de gauche : photo ---------------------------------------------- */
+/* ---- Colonne de gauche : photo ------------------------------------------- */
 
-.book-form__photo .form__label {
-    margin-bottom: 10px;
-}
-
-/* Photo carrée de 488 px */
 .book-form__cover {
     width: 100%;
     max-width: none;
@@ -59,7 +49,7 @@
     object-fit: cover;
 }
 
-/* "Modifier la photo" : souligné, 12 px, aligné à droite sous la photo */
+/* "Modifier la photo" ou "Ajouter une photo", à droite sous la photo */
 .book-form__photo .link {
     display: block;
     margin-top: 23px;
@@ -67,19 +57,7 @@
     text-align: right;
 }
 
-.book-form__photo input[type="file"] {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    opacity: 0;
-}
-
-.book-form__photo .form__hint {
-    text-align: right;
-}
-
-/* ---- Colonne de droite : champs et bouton "Valider" de 322 px ------------------ */
+/* ---- Colonne de droite : champs ------------------------------------------ */
 
 .book-form__fields .btn {
     width: 322px;
@@ -87,7 +65,7 @@
     margin-top: 44px;
 }
 
-/* ---- Page "Supprimer ce livre" (pas de maquette : même style que le formulaire) -- */
+/* ---- Suppression d'un livre (page absente de la maquette) ---------------- */
 
 .book-delete {
     padding: 90px 0 80px;

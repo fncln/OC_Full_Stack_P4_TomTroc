@@ -1,22 +1,13 @@
 /* ==========================================================================
-   Tom Troc - formulaires, messages d'alerte, liens soulignés, cartes
-   Mesures issues de la maquette (version desktop, 1440 px).
+   Tom Troc - formulaires et messages d'alerte
    ========================================================================== */
 
-:root {
-    --color-field: #edf2f6;     /* fond des champs posés sur une carte blanche */
-    --color-border: #f0f0f0;    /* contour des champs et traits entre deux lignes */
-    --color-danger: #cb2d2d;    /* lien "Supprimer" et messages d'erreur */
-}
+/* ---- Champs : libellé au-dessus, champ en dessous ------------------------ */
 
-/* ---- Champ : libellé gris au-dessus, champ de 50 px de haut --------------- */
-
-/* 32 px entre la fin d'un champ et le libellé suivant */
 .form__group + .form__group {
     margin-top: 32px;
 }
 
-/* Libellé : Inter Regular 14 px, gris, à 10 px au-dessus du champ */
 .form__label {
     display: block;
     margin-bottom: 10px;
@@ -25,7 +16,6 @@
     line-height: 17px;
 }
 
-/* Champ : 50 px de haut, coins arrondis de 6 px, texte à 14 px du bord */
 .form__input,
 .form__select,
 .form__textarea {
@@ -55,77 +45,91 @@
     background-color: var(--color-field);
 }
 
+/* Zone de texte à hauteur fixe : pas de poignée pour l'agrandir */
+.form__textarea {
+    height: auto;
+    min-height: 356px;
+    padding: 16px 14px;
+    resize: none;
+}
+
+/* Liste déroulante avec la flèche de la maquette */
+.form__select {
+    padding-right: 50px;
+    background-image: url("../img/icon-chevron.svg");
+    background-repeat: no-repeat;
+    background-position: right 24px center;
+    background-size: 15px 9px;
+    appearance: none;
+}
+
+/* Choix d'une image : le champ est caché mais reste utilisable au clavier,
+   le texte cliquable qui le précède ("modifier", "Ajouter une photo") le remplace */
+input[type="file"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+}
+
+/* ---- Erreurs ------------------------------------------------------------- */
+
 .form__input[aria-invalid="true"],
 .form__select[aria-invalid="true"],
 .form__textarea[aria-invalid="true"] {
     border-color: var(--color-danger);
 }
 
-/* Zone de texte (commentaire d'un livre) : 356 px de haut */
-.form__textarea {
-    height: auto;
-    min-height: 356px;
-    padding: 16px 14px;
-    resize: vertical;
-}
-
-/* Liste déroulante : flèche à 24 px du bord droit */
-.form__select {
-    padding-right: 50px;
-    background-image: url("../img/icon-chevron.svg");
-    background-repeat: no-repeat;
-    background-position: right 24px center;
-    background-size: 14px 7px;
-    appearance: none;
-}
-
-/* Aide et erreur sous un champ : Inter Regular 12 px */
-.form__hint,
 .form__error {
     margin-top: 8px;
+    color: var(--color-danger);
     font-size: 0.75rem;
     line-height: 15px;
 }
 
-.form__hint {
-    color: var(--color-muted);
+/* ---- Messages d'alerte --------------------------------------------------- */
+
+.alert {
+    padding: 14px 18px;
+    border: 1px solid;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    line-height: 17px;
 }
 
-/* L'aide d'un champ se place dans l'écart de 32 px avant le champ suivant : la hauteur de la maquette est gardée */
-.form__group {
-    position: relative;
+.alert--error {
+    border-color: var(--color-danger);
+    background-color: var(--color-danger-background);
+    color: var(--color-danger-text);
 }
 
-.form__group > .form__hint {
-    position: absolute;
-    top: 100%;
-    left: 0;
+.alert--success {
+    border-color: var(--color-green);
+    background-color: var(--color-success-background);
+    color: var(--color-green-dark);
 }
 
-.form__error {
-    color: var(--color-danger);
-}
+/* ---- Pop-up des confirmations (sans JavaScript) -------------------------- */
 
-/* ---- Messages d'alerte (erreur de connexion, confirmation...) --------------- */
-
-/* Pop-up : placé sous le header, à droite, par-dessus la page (le contenu ne bouge pas) */
+/* Sous le header, à droite, par-dessus la page : le contenu ne bouge pas.
+   "pointer-events" : la zone vide du pop-up ne bloque pas les clics */
 .flashes {
     position: fixed;
     top: calc(var(--header-height) + 16px);
     right: 24px;
     z-index: 10;
     width: min(100% - 48px, 360px);
-    /* La zone du pop-up ne bloque pas les clics sur la page */
     pointer-events: none;
-}
-
-.flashes .alert + .alert {
-    margin-top: 12px;
 }
 
 .flashes .alert {
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
     pointer-events: auto;
+}
+
+.flashes .alert + .alert {
+    margin-top: 12px;
 }
 
 /* La confirmation s'efface après 5 secondes */
@@ -138,61 +142,10 @@
     animation-play-state: paused;
 }
 
-/* visibility: hidden : le message effacé ne reçoit plus les clics et n'est plus lu */
+/* "visibility: hidden" : le message effacé ne reçoit plus les clics et n'est plus lu */
 @keyframes alert-hide {
     to {
         opacity: 0;
         visibility: hidden;
     }
-}
-
-.alert {
-    padding: 14px 18px;
-    border: 1px solid;
-    border-radius: 6px;
-    font-size: 0.875rem;
-    line-height: 17px;
-}
-
-.alert--error {
-    border-color: var(--color-danger);
-    background-color: #fdf0f0;
-    color: #9c2020;
-}
-
-.alert--success {
-    border-color: var(--color-green);
-    background-color: #e8f6ef;
-    color: var(--color-green-dark);
-}
-
-/* ---- Lien souligné ("Éditer", "Supprimer", "Inscrivez-vous") ---------------- */
-
-.link {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-    cursor: pointer;
-}
-
-.link:hover {
-    text-decoration-thickness: 2px;
-}
-
-.link--danger {
-    color: var(--color-danger);
-}
-
-/* ---- Carte blanche aux coins arrondis de 20 px ------------------------------ */
-
-.card {
-    border-radius: 20px;
-    background-color: var(--color-white);
-}
-
-/* ---- Photo de profil ronde --------------------------------------------------- */
-
-.avatar {
-    border-radius: 50%;
-    object-fit: cover;
 }

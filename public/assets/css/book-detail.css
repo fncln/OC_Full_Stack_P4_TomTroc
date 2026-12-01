@@ -1,17 +1,14 @@
 /* ==========================================================================
-   Tom Troc - page d'un livre (version desktop)
-   Mesures issues de la maquette, pour un écran de 1440 px de large :
-   photo de 720 x 863 px à gauche, texte à droite (85 px de marge à gauche, 150 px à droite).
+   Tom Troc - page d'un livre
+   Photo sur la moitié gauche, informations sur la moitié droite.
    ========================================================================== */
 
-/* ---- Fil d'Ariane --------------------------------------------------------- */
+/* ---- Fil d'Ariane -------------------------------------------------------- */
 
-/* Bande de 44 px sous le header, de la même couleur que lui */
 .breadcrumb-bar {
     background-color: var(--color-header);
 }
 
-/* "Nos livres > Titre du livre" : Inter 9 px, gris */
 .breadcrumb {
     height: 44px;
     padding-top: 16px;
@@ -20,7 +17,6 @@
     line-height: 11px;
 }
 
-/* Liste sans numéro, sans retrait ni marge (valeurs par défaut des listes numérotées) */
 .breadcrumb__list {
     display: flex;
     gap: 4px;
@@ -29,7 +25,7 @@
     list-style: none;
 }
 
-/* Le signe ">" est ajouté devant le titre du livre */
+/* Le signe ">" est ajouté entre deux éléments */
 .breadcrumb__list li + li::before {
     content: ">";
     margin-right: 4px;
@@ -40,16 +36,15 @@
     text-decoration: none;
 }
 
-/* ---- Livre : photo à gauche, texte à droite -------------------------------- */
+/* ---- Livre : photo et informations --------------------------------------- */
 
-/* Deux colonnes égales, 863 px de haut au minimum (le footer commence à 987 px) */
 .book-detail {
     display: grid;
     grid-template-columns: 1fr 1fr;
     min-height: 863px;
 }
 
-/* La photo remplit sa colonne, rognée si besoin : elle ne change jamais la hauteur de la page */
+/* La photo remplit sa colonne, rognée si besoin : elle ne change pas la hauteur de la page */
 .book-detail__media {
     position: relative;
 }
@@ -64,14 +59,12 @@
     object-fit: cover;
 }
 
-/* Le texte reste dans la colonne de droite, même si le livre n'a pas de photo */
+/* Toujours dans la colonne de droite. La marge de droite suit celle du contenu centré */
 .book-detail__content {
     grid-column: 2;
-    /* 59 px sous le fil d'Ariane, 85 px à gauche, 80 px en bas, à droite la marge du contenu centré (150 px sur 1440 px) */
     padding: 59px max(24px, calc((100vw - var(--container-width)) / 2)) 80px 85px;
 }
 
-/* Titre : Playfair Display Regular 36 px, noir */
 .book-detail__title {
     color: var(--color-black);
     font-family: var(--font-title);
@@ -80,13 +73,12 @@
     line-height: 48px;
 }
 
-/* Auteur : Inter Regular 16 px, gris, à 16 px sous le titre */
 .book-detail__author {
     margin-top: 16px;
     color: var(--color-muted);
 }
 
-/* Petit trait de 28 px sous l'auteur, à 32 px au-dessus et au-dessous */
+/* Petit trait sous l'auteur */
 .book-detail__rule {
     width: 28px;
     height: 0;
@@ -95,17 +87,6 @@
     border-top: 1px solid var(--color-muted);
 }
 
-/* Petit titre en majuscules ("DESCRIPTION", puis "PROPRIÉTAIRE") : Inter Bold 9 px */
-.label-title {
-    color: var(--color-text);
-    font-family: var(--font-text);
-    font-size: 0.5625rem;
-    font-weight: 700;
-    line-height: 10px;
-    text-transform: uppercase;
-}
-
-/* Description : Inter Regular 14 px, une ligne vide (17 px) entre deux paragraphes */
 .book-detail__description {
     margin-top: 16px;
     font-size: 0.875rem;
@@ -113,4 +94,70 @@
 
 .book-detail__description p + p {
     margin-top: 17px;
+}
+
+.book-detail__content > .btn {
+    width: 100%;
+    margin-top: 80px;
+}
+
+/* ---- Propriétaire du livre ----------------------------------------------- */
+
+.book-detail__owner-label {
+    margin-top: 32px;
+}
+
+.owner-chip {
+    margin-top: 16px;
+}
+
+/* Pastille blanche : photo et pseudo */
+.owner-chip__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 17px 6px 6px;
+    border-radius: 114px;
+    background-color: var(--color-white);
+    color: var(--color-text);
+    font-size: 0.875rem;
+    text-decoration: none;
+}
+
+.owner-chip__avatar {
+    display: block;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Au survol et au clavier : pseudo vert en Inter Medium et photo teintée en vert */
+.owner-chip__link:hover,
+.owner-chip__link:focus-visible {
+    color: var(--color-green);
+    font-weight: 500;
+}
+
+/* "isolation" : la teinte ne se mélange qu'avec la photo, pas avec le reste de la page */
+.owner-chip__photo {
+    display: block;
+    position: relative;
+    isolation: isolate;
+}
+
+/* Calque vert posé sur la photo, caché au repos. "hard-light" : le mode de fusion de la maquette */
+.owner-chip__photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background-color: var(--color-green);
+    mix-blend-mode: hard-light;
+    opacity: 0;
+}
+
+.owner-chip__link:hover .owner-chip__photo::after,
+.owner-chip__link:focus-visible .owner-chip__photo::after {
+    opacity: 1;
 }

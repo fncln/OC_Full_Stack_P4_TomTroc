@@ -1,32 +1,38 @@
 /* ==========================================================================
-   Tom Troc - profil public d'un membre (version desktop)
-   Carte du membre (341 px) à gauche, sa bibliothèque (771 px) à droite,
-   579 px de haut, à 103 px sous le header.
+   Tom Troc - profil public d'un membre
+   Carte du membre à gauche, sa bibliothèque à droite.
+   La carte du profil est décrite dans account.css : seules les différences sont ici.
    ========================================================================== */
 
 .member {
     display: grid;
     grid-template-columns: 341px 1fr;
     gap: 28px;
-    padding: 103px 0 80px;
+    padding: 103px 0 214px;
 }
 
 .member .profile-card {
     min-height: 579px;
-    /* Le bouton se termine à 56 px du bas de la carte */
     padding-bottom: 56px;
 }
 
-/* Le bouton "Écrire un message" est en bas de la carte, 215 px de large */
-.member .profile-card .btn {
-    margin-top: auto;
+.member .profile-card__rule {
+    margin-top: 69px;
 }
 
+/* Bouton "Écrire un message" placé en bas de la carte */
+.member .profile-card .btn {
+    width: 215px;
+    margin-top: auto;
+    padding: 0;
+}
+
+/* Le tableau peut rétrécir dans sa colonne */
 .member .library {
     min-width: 0;
 }
 
-/* Sans les colonnes "Disponibilité" et "Action", la description prend la fin de la carte */
+/* La carte du tableau a la même hauteur que la carte du membre */
 .member .table-card {
     min-height: 579px;
 }

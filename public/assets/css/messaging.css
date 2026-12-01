@@ -1,7 +1,6 @@
 /* ==========================================================================
-   Tom Troc - messagerie (version desktop)
-   Liste des conversations (308 px, fond clair) à gauche, fil de discussion à droite
-   (de 502 px à 1290 px sur la maquette de 1440 px). Hauteur de 893 px.
+   Tom Troc - messagerie
+   Liste des conversations à gauche, fil de discussion à droite.
    ========================================================================== */
 
 /* Toute la page est de la couleur du header, seule la liste est plus claire */
@@ -14,7 +13,7 @@
     min-height: 893px;
 }
 
-/* ---- Liste des conversations -------------------------------------------------- */
+/* ---- Liste des conversations --------------------------------------------- */
 
 .messaging__list {
     flex: 0 0 308px;
@@ -22,7 +21,6 @@
     background-color: var(--color-page);
 }
 
-/* Titre : Playfair Display Regular 26 px, à 34 px du bord */
 .messaging__title {
     margin: 0 0 28px 34px;
     color: var(--color-black);
@@ -32,24 +30,28 @@
     line-height: 34px;
 }
 
+/* Textes affichés quand il n'y a encore rien (liste ou fil) */
 .messaging__empty,
 .thread__empty {
-    padding: 0 34px;
     color: var(--color-muted);
     font-size: 0.875rem;
 }
 
-/* Une conversation : 84 px de haut, la conversation ouverte est sur fond blanc */
+.messaging__empty {
+    padding: 0 34px;
+}
+
 .conversation {
     display: flex;
     align-items: center;
     gap: 12px;
-    min-height: 84px;
+    min-height: 80px;
     padding: 0 42px 0 34px;
     color: var(--color-text);
     text-decoration: none;
 }
 
+/* La conversation ouverte est sur fond blanc */
 .conversation-list__item.is-active .conversation {
     background-color: var(--color-white);
 }
@@ -66,7 +68,7 @@
     object-fit: cover;
 }
 
-/* Pseudo à gauche, heure à droite, début du message en dessous (172 px) */
+/* Pseudo et date sur la première ligne, début du message sur la seconde */
 .conversation__body {
     display: grid;
     flex: 0 1 172px;
@@ -85,7 +87,6 @@
     line-height: 17px;
 }
 
-/* Début du message : Inter Regular 12 px, gris, sur une seule ligne */
 .conversation__preview {
     grid-column: span 2;
     overflow: hidden;
@@ -96,7 +97,7 @@
     white-space: nowrap;
 }
 
-/* ---- Fil de discussion ----------------------------------------------------------- */
+/* ---- Fil de discussion --------------------------------------------------- */
 
 .thread {
     display: flex;
@@ -106,7 +107,6 @@
     padding: 35px 0 98px 44px;
 }
 
-/* Photo de 48 px et pseudo Inter SemiBold 14 px à 12 px */
 .thread__contact {
     display: inline-flex;
     align-items: center;
@@ -128,20 +128,20 @@
 }
 
 .thread__empty {
-    margin-top: 24px;
-    margin-bottom: auto;
-    padding: 0;
+    margin: 24px 0 auto;
 }
 
-/* Comme dans une boîte de dialogue : les messages sont collés en bas, juste au-dessus du champ */
+/* Comme dans une boîte de dialogue : les messages sont en bas, juste au-dessus du champ */
 .thread__messages {
     display: flex;
     flex-direction: column;
     gap: 25px;
-    margin-top: auto;
+    margin: auto 0 0;
+    padding: 0;
+    list-style: none;
 }
 
-/* ---- Messages : bulles de 500 px au maximum ------------------------------------- */
+/* ---- Messages : reçus à gauche, envoyés à droite ------------------------- */
 
 .message {
     display: flex;
@@ -149,7 +149,6 @@
     gap: 6px;
 }
 
-/* Reçu : à gauche, sur fond blanc. Envoyé : à droite, sur fond gris-bleu. */
 .message--received {
     align-items: flex-start;
     gap: 8px;
@@ -159,7 +158,7 @@
     align-items: flex-end;
 }
 
-/* Heure (et petite photo pour un message reçu) : Inter Regular 12 px, grise */
+/* Date du message, avec la petite photo pour un message reçu */
 .message__meta {
     display: flex;
     align-items: center;
@@ -194,17 +193,15 @@
     background-color: var(--color-field);
 }
 
-/* ---- Formulaire : champ de 49 px et bouton "Envoyer" de 132 px ----------------------- */
+/* ---- Formulaire d'envoi -------------------------------------------------- */
 
 .thread__form {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
     gap: 21px;
-    /* Champ à 6 px du bord du fil */
-    padding-left: 6px;
-    /* 98 px entre le dernier message et le champ (comme entre le champ et le bas de la page) */
     margin-top: 98px;
+    padding-left: 6px;
 }
 
 .thread__input {
@@ -215,8 +212,9 @@
 }
 
 .thread__form .btn {
+    width: 132px;
     min-height: 49px;
-    padding: 0 38px;
+    padding: 0;
 }
 
 .thread__form .form__error {

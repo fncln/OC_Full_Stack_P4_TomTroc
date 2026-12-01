@@ -1,15 +1,14 @@
 /* ==========================================================================
-   Tom Troc - page "Mon compte" (version desktop)
-   Carte du profil (547 px) et carte des informations (555 px) côte à côte,
-   tableau de la bibliothèque dessous.
+   Tom Troc - page "Mon compte"
+   Carte du profil et carte des informations côte à côte, bibliothèque en dessous
+   (le tableau est dans library.css).
    ========================================================================== */
 
 .account {
-    /* 15 px sous le bouton "Ajouter un livre" : le footer commence à 1476 px sur la maquette */
     padding: 90px 0 15px;
 }
 
-/* Titre de la page : Playfair Display Regular 26 px */
+/* Titre plus petit sur les pages de gestion du compte et des livres */
 .account .page-title,
 .book-form-page .page-title,
 .book-delete .page-title {
@@ -17,14 +16,16 @@
     line-height: 34px;
 }
 
+/* Les deux rectangles de la maquette (547 et 555 px), séparés de 33 px.
+   En "fr", ils gardent leurs proportions et remplissent la largeur du tableau */
 .account__top {
     display: grid;
-    grid-template-columns: 547px 555px;
+    grid-template-columns: 547fr 555fr;
     gap: 33px;
     margin: 49px 0 32px;
 }
 
-/* ---- Carte du profil (partagée avec le profil public) ------------------------ */
+/* ---- Carte du profil (aussi utilisée sur le profil public) --------------- */
 
 .profile-card {
     display: flex;
@@ -46,7 +47,7 @@
     height: 135px;
 }
 
-/* "modifier" : Inter Regular 14 px, gris, souligné, à 5 px de la photo */
+/* "modifier" : texte cliquable qui ouvre le choix d'une photo */
 .profile-card__edit {
     margin-top: 5px;
     color: var(--color-muted);
@@ -55,25 +56,14 @@
     cursor: pointer;
 }
 
-/* Le champ fichier reste utilisable au clavier mais se cache : le texte "modifier" le remplace */
-.profile-card__avatar input[type="file"] {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    opacity: 0;
-}
-
-/* Trait de 242 px, à 70 px sous la photo (la photo finit à 436 px, le trait est à 506 px) */
 .profile-card__rule {
     width: 242px;
     height: 0;
     margin: 48px 0;
     border: 0;
-    border-top: 1px solid var(--color-muted);
+    border-top: 1px solid var(--color-header);
 }
 
-/* Pseudo : Playfair Display Regular 24 px */
 .profile-card__name {
     color: var(--color-text);
     font-family: var(--font-title);
@@ -89,16 +79,12 @@
     line-height: 17px;
 }
 
-/* "BIBLIOTHEQUE" : Inter SemiBold 8 px, espacement des lettres de 8 % */
 .profile-card .label-title {
     margin-top: 21px;
-    font-size: 0.5rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
     line-height: 11px;
 }
 
-/* Petite icône de livres devant "4 livres" */
+/* Nombre de livres, précédé de son icône */
 .profile-card__count {
     display: flex;
     align-items: center;
@@ -115,15 +101,19 @@
     background: url("../img/icon-library.svg") no-repeat center / contain;
 }
 
-/* ---- Carte "Vos informations personnelles" ------------------------------------ */
+/* ---- Carte "Vos informations personnelles" ------------------------------- */
 
-/* Formulaire de 322 px, 117 px du bord gauche de la carte */
 .account-card {
     min-height: 508px;
-    padding: 36px 117px;
+    padding: 36px 24px;
 }
 
-/* Titre : Inter Regular 16 px, à 26 px du premier libellé */
+/* Formulaire de 322 px, centré dans sa carte */
+.account-form {
+    max-width: 322px;
+    margin: 0 auto;
+}
+
 .account-form__title {
     margin-bottom: 26px;
     color: var(--color-text);
@@ -132,9 +122,14 @@
     line-height: 19px;
 }
 
-.account-form .btn {
-    margin-top: 32px;
+/* Les points du mot de passe ont la couleur d'un texte saisi */
+.account-form .form__input::placeholder {
+    color: var(--color-text);
+    opacity: 1;
 }
 
-/* ---- Bibliothèque -------------------------------------------------------------- */
-/* Le tableau et le bouton "Ajouter un livre" sont dans library.css */
+.account-form .btn {
+    width: 150px;
+    margin-top: 32px;
+    padding: 0;
+}

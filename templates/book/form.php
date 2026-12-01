@@ -18,7 +18,7 @@ $describe = static fn (string $field): string => isset($errors[$field])
     : '';
 ?>
 <div class="book-form-page container">
-    <a class="back-link" href="<?= $this->escape($this->url('/account')) ?>"><span aria-hidden="true">←</span> retour</a>
+    <a class="back-link" href="<?= $this->escape($this->url('/account')) ?>">retour</a>
     <h1 class="page-title"><?= $isEdit ? 'Modifier les informations' : 'Ajouter un livre' ?></h1>
 
     <form class="book-form" action="<?= $this->escape($this->url($formAction)) ?>" method="post"

@@ -13,7 +13,7 @@
         <form class="search" action="<?= $this->escape($this->url('/books')) ?>" method="get" role="search">
             <label class="sr-only" for="search-books">Rechercher un livre</label>
             <button class="search__button" type="submit">
-                <img src="<?= $this->escape($this->url('/assets/img/icon-search.svg')) ?>" width="20" height="20" alt="">
+                <img src="<?= $this->escape($this->url('/assets/img/icon-search.svg')) ?>" width="16" height="16" alt="">
                 <span class="sr-only">Lancer la recherche</span>
             </button>
             <input class="search__input" id="search-books" type="search" name="q"

@@ -1,22 +1,19 @@
 /* ==========================================================================
-   Tom Troc - page d'accueil (version desktop)
-   Mesures issues de la maquette, pour un écran de 1440 px de large.
+   Tom Troc - page d'accueil
    ========================================================================== */
 
-/* ---- Hero : présentation et photo ---------------------------------------- */
+/* ---- Présentation et photo ----------------------------------------------- */
 
-/* Le fond du hero est celui du header : les deux forment un seul bloc de 827 px de haut */
+/* Même fond que le header : les deux forment un seul bloc */
 .hero {
     background-color: var(--color-header);
 }
 
-/* Deux colonnes : le texte à gauche, la photo à droite (747 px de haut sous le header) */
 .hero__inner {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: start;
     min-height: 747px;
-    /* 80 px entre le header et la photo */
     padding-top: 80px;
 }
 
@@ -24,7 +21,7 @@
     padding: 158px 0 0 140px;
 }
 
-/* Playfair Display Regular 36 px sur deux lignes : "Rejoignez nos" puis "lecteurs passionnés" (315 px) */
+/* La largeur maximale coupe le titre après "Rejoignez nos" */
 .hero__title {
     max-width: 320px;
     color: var(--color-black);
@@ -37,9 +34,16 @@
 .hero__lead {
     max-width: 330px;
     margin: 16px 0 40px;
+    color: var(--color-black);
+    font-weight: 300;
 }
 
-/* Photo de 404 x 539 px, légèrement décalée vers la droite par rapport au centre */
+.hero__text .btn {
+    width: 152px;
+    padding: 0;
+}
+
+/* Photo légèrement décalée vers la droite */
 .hero__figure {
     justify-self: start;
     margin: 0 0 0 6px;
@@ -52,7 +56,6 @@
     object-fit: cover;
 }
 
-/* Légende "Hamza" : Inter Italic 11 px, grise, alignée à droite sous la photo */
 .hero__credit {
     margin-top: 12px;
     padding-right: 5px;
@@ -63,7 +66,7 @@
     text-align: right;
 }
 
-/* ---- Sections (derniers livres, fonctionnement) --------------------------- */
+/* ---- Sections : derniers livres et fonctionnement ------------------------ */
 
 .section {
     padding: 80px 0;
@@ -78,9 +81,8 @@
     background-color: var(--color-header);
 }
 
-/* Titre de section : Playfair Display Regular 32 px, centré */
 .section__title {
-    color: var(--color-black);
+    color: var(--color-text);
     font-family: var(--font-title);
     font-size: 2rem;
     font-weight: 400;
@@ -91,6 +93,7 @@
 .section__lead {
     max-width: 397px;
     margin: 24px auto 0;
+    font-weight: 300;
     text-align: center;
 }
 
@@ -99,21 +102,23 @@
     text-align: center;
 }
 
-/* Bouton centré sous le contenu de la section */
 .section__action {
     display: flex;
     justify-content: center;
     margin-top: 48px;
 }
 
-/* 80 px entre le titre "Les derniers livres ajoutés" et les cartes */
+.section__action .btn {
+    width: 218px;
+    padding: 0;
+}
+
 .book-grid--home {
     margin-top: 80px;
 }
 
-/* ---- Comment ça marche ? : les 4 étapes ----------------------------------- */
+/* ---- Comment ça marche ? ------------------------------------------------- */
 
-/* 4 cartes de 215 x 139 px, 36 px entre elles */
 .steps {
     display: grid;
     grid-template-columns: repeat(4, 215px);
@@ -136,9 +141,17 @@
     text-align: center;
 }
 
-/* ---- Bandeau photo --------------------------------------------------------- */
+/* Marges ajustées pour couper les deux premiers textes comme sur la maquette */
+.steps__item:first-child {
+    padding: 0 40px;
+}
 
-/* Photo pleine largeur de 230 px de haut */
+.steps__item:nth-child(2) {
+    padding: 0 18px;
+}
+
+/* ---- Bandeau photo ------------------------------------------------------- */
+
 .band {
     display: block;
 }
@@ -150,16 +163,16 @@
     object-fit: cover;
 }
 
-/* ---- Nos valeurs ----------------------------------------------------------- */
+/* ---- Nos valeurs --------------------------------------------------------- */
 
 .values {
     padding: 80px 0 90px;
 }
 
-/* Bloc de 462 px qui commence à 542 px du bord gauche (sur un écran de 1440 px) */
+/* Sur 1440 px, le bloc commence à 542 px du bord gauche, puis il suit le centre de la page */
 .values__inner {
     width: 462px;
-    margin-left: calc(50% - 178px);
+    margin-left: calc(50% - 720px + 542px);
 }
 
 .values__title {
@@ -167,16 +180,16 @@
     text-align: left;
 }
 
-/* Textes de 392 px de large au maximum, 17 px entre deux paragraphes */
 .values__inner p {
     max-width: 392px;
+    font-weight: 300;
 }
 
 .values__inner p + p {
     margin-top: 17px;
 }
 
-/* Signature à gauche, cœur (120 x 102 px) à droite */
+/* Signature à gauche, cœur à droite */
 .values__footer {
     display: flex;
     align-items: flex-start;
@@ -185,8 +198,9 @@
     margin-top: 21px;
 }
 
+/* ".values" devant : cette règle doit l'emporter sur ".values__inner p" */
 .values .values__signature {
-    margin-top: 30px;
+    margin-top: 16px;
     color: var(--color-muted);
     font-size: 0.75rem;
     font-style: italic;
