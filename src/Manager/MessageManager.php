@@ -35,7 +35,8 @@ final class MessageManager
             'SELECT u.id AS contact_id, u.username AS contact_username, u.avatar AS contact_avatar,
                     m.content, m.sent_at,
                     (SELECT COUNT(*) FROM messages r
-                     WHERE r.sender_id = u.id AND r.recipient_id = :unread_user_id AND r.read_at IS NULL) AS unread_count
+                     WHERE r.sender_id = u.id AND r.recipient_id = :unread_user_id 
+                     AND r.read_at IS NULL) AS unread_count
              FROM messages m
              INNER JOIN users u ON u.id = IF(m.sender_id = :me, m.recipient_id, m.sender_id)
              WHERE m.id IN (

@@ -346,4 +346,3 @@ final class BookController extends AbstractController
         ], $statusCode);
     }
 }
-
