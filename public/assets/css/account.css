@@ -1,0 +1,135 @@
+/* ==========================================================================
+   Tom Troc - page "Mon compte"
+   Carte du profil et carte des informations côte à côte, bibliothèque en dessous
+   (le tableau est dans library.css).
+   ========================================================================== */
+
+.account {
+    padding: 90px 0 15px;
+}
+
+/* Titre plus petit sur les pages de gestion du compte et des livres */
+.account .page-title,
+.book-form-page .page-title,
+.book-delete .page-title {
+    font-size: 1.625rem;
+    line-height: 34px;
+}
+
+/* Les deux rectangles de la maquette (547 et 555 px), séparés de 33 px.
+   En "fr", ils gardent leurs proportions et remplissent la largeur du tableau */
+.account__top {
+    display: grid;
+    grid-template-columns: 547fr 555fr;
+    gap: 33px;
+    margin: 49px 0 32px;
+}
+
+/* ---- Carte du profil (aussi utilisée sur le profil public) --------------- */
+
+.profile-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 508px;
+    padding: 48px 24px;
+    text-align: center;
+}
+
+.profile-card__avatar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.profile-card__avatar .avatar {
+    width: 135px;
+    height: 135px;
+}
+
+/* "modifier" : texte cliquable qui ouvre le choix d'une photo */
+.profile-card__edit {
+    margin-top: 5px;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.profile-card__rule {
+    width: 242px;
+    height: 0;
+    margin: 48px 0;
+    border: 0;
+    border-top: 1px solid var(--color-header);
+}
+
+.profile-card__name {
+    color: var(--color-text);
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 32px;
+}
+
+.profile-card__since {
+    margin-top: 11px;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    line-height: 17px;
+}
+
+.profile-card .label-title {
+    margin-top: 21px;
+    line-height: 11px;
+}
+
+/* Nombre de livres, précédé de son icône */
+.profile-card__count {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    font-size: 0.875rem;
+    line-height: 17px;
+}
+
+.profile-card__count::before {
+    content: "";
+    width: 10.4px;
+    height: 13.7px;
+    background: url("../img/icon-library.svg") no-repeat center / contain;
+}
+
+/* ---- Carte "Vos informations personnelles" ------------------------------- */
+
+.account-card {
+    min-height: 508px;
+    padding: 36px 24px;
+}
+
+/* Formulaire de 322 px, centré dans sa carte */
+.account-form {
+    max-width: 322px;
+    margin: 0 auto;
+}
+
+.account-form__title {
+    margin-bottom: 26px;
+    color: var(--color-text);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 19px;
+}
+
+/* Les points du mot de passe ont la couleur d'un texte saisi */
+.account-form .form__input::placeholder {
+    color: var(--color-text);
+    opacity: 1;
+}
+
+.account-form .btn {
+    width: 150px;
+    margin-top: 32px;
+    padding: 0;
+}

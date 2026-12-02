@@ -1,0 +1,151 @@
+/* ==========================================================================
+   Tom Troc - formulaires et messages d'alerte
+   ========================================================================== */
+
+/* ---- Champs : libellé au-dessus, champ en dessous ------------------------ */
+
+.form__group + .form__group {
+    margin-top: 32px;
+}
+
+.form__label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    line-height: 17px;
+}
+
+.form__input,
+.form__select,
+.form__textarea {
+    display: block;
+    width: 100%;
+    height: 50px;
+    padding: 0 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background-color: var(--color-white);
+    color: var(--color-text);
+    font-family: var(--font-text);
+    font-size: 0.875rem;
+    line-height: 17px;
+}
+
+.form__input::placeholder,
+.form__textarea::placeholder {
+    color: var(--color-muted);
+}
+
+/* Sur une carte blanche, les champs sont gris-bleu clair */
+.card .form__input,
+.book-form .form__input,
+.book-form .form__select,
+.book-form .form__textarea {
+    background-color: var(--color-field);
+}
+
+/* Zone de texte à hauteur fixe : pas de poignée pour l'agrandir */
+.form__textarea {
+    height: auto;
+    min-height: 356px;
+    padding: 16px 14px;
+    resize: none;
+}
+
+/* Liste déroulante avec la flèche de la maquette */
+.form__select {
+    padding-right: 50px;
+    background-image: url("../img/icon-chevron.svg");
+    background-repeat: no-repeat;
+    background-position: right 24px center;
+    background-size: 15px 9px;
+    appearance: none;
+}
+
+/* Choix d'une image : le champ est caché mais reste utilisable au clavier,
+   le texte cliquable qui le précède ("modifier", "Ajouter une photo") le remplace */
+input[type="file"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+}
+
+/* ---- Erreurs ------------------------------------------------------------- */
+
+.form__input[aria-invalid="true"],
+.form__select[aria-invalid="true"],
+.form__textarea[aria-invalid="true"] {
+    border-color: var(--color-danger);
+}
+
+.form__error {
+    margin-top: 8px;
+    color: var(--color-danger);
+    font-size: 0.75rem;
+    line-height: 15px;
+}
+
+/* ---- Messages d'alerte --------------------------------------------------- */
+
+.alert {
+    padding: 14px 18px;
+    border: 1px solid;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    line-height: 17px;
+}
+
+.alert--error {
+    border-color: var(--color-danger);
+    background-color: var(--color-danger-background);
+    color: var(--color-danger-text);
+}
+
+.alert--success {
+    border-color: var(--color-green);
+    background-color: var(--color-success-background);
+    color: var(--color-green-dark);
+}
+
+/* ---- Pop-up des confirmations (sans JavaScript) -------------------------- */
+
+/* Sous le header, à droite, par-dessus la page : le contenu ne bouge pas.
+   "pointer-events" : la zone vide du pop-up ne bloque pas les clics */
+.flashes {
+    position: fixed;
+    top: calc(var(--header-height) + 16px);
+    right: 24px;
+    z-index: 10;
+    width: min(100% - 48px, 360px);
+    pointer-events: none;
+}
+
+.flashes .alert {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    pointer-events: auto;
+}
+
+.flashes .alert + .alert {
+    margin-top: 12px;
+}
+
+/* La confirmation s'efface après 5 secondes */
+.flashes .alert--success {
+    animation: alert-hide 0.5s ease 5s forwards;
+}
+
+/* Au survol, le décompte est en pause : on a le temps de lire */
+.flashes .alert--success:hover {
+    animation-play-state: paused;
+}
+
+/* "visibility: hidden" : le message effacé ne reçoit plus les clics et n'est plus lu */
+@keyframes alert-hide {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}

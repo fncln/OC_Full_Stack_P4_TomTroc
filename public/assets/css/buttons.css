@@ -1,0 +1,48 @@
+/* ==========================================================================
+   Tom Troc - boutons
+   Une forme commune (.btn), deux couleurs ("primary" et "outline")
+   et une variante sur toute la largeur ("block").
+   ========================================================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 63px;
+    padding: 0 39px;
+    border: 1px solid var(--color-green);
+    border-radius: 10px;
+    font-family: var(--font-text);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.21;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn--primary {
+    background-color: var(--color-green);
+    color: var(--color-white);
+}
+
+.btn--primary:hover {
+    border-color: var(--color-green-dark);
+    background-color: var(--color-green-dark);
+}
+
+.btn--outline {
+    background-color: var(--color-header);
+    color: var(--color-green);
+}
+
+.btn--outline:hover {
+    border-color: var(--color-green-dark);
+    background-color: var(--color-green-dark);
+    color: var(--color-white);
+}
+
+.btn--block {
+    display: flex;
+    width: 100%;
+}

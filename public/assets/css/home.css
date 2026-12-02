@@ -1,0 +1,213 @@
+/* ==========================================================================
+   Tom Troc - page d'accueil
+   ========================================================================== */
+
+/* ---- Présentation et photo ----------------------------------------------- */
+
+/* Même fond que le header : les deux forment un seul bloc */
+.hero {
+    background-color: var(--color-header);
+}
+
+.hero__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    min-height: 747px;
+    padding-top: 80px;
+}
+
+.hero__text {
+    padding: 158px 0 0 140px;
+}
+
+/* La largeur maximale coupe le titre après "Rejoignez nos" */
+.hero__title {
+    max-width: 320px;
+    color: var(--color-black);
+    font-family: var(--font-title);
+    font-size: 2.25rem;
+    font-weight: 400;
+    line-height: 48px;
+}
+
+.hero__lead {
+    max-width: 330px;
+    margin: 16px 0 40px;
+    color: var(--color-black);
+    font-weight: 300;
+}
+
+.hero__text .btn {
+    width: 152px;
+    padding: 0;
+}
+
+/* Photo légèrement décalée vers la droite */
+.hero__figure {
+    justify-self: start;
+    margin: 0 0 0 6px;
+}
+
+.hero__image {
+    width: 404px;
+    max-width: none;
+    height: 539px;
+    object-fit: cover;
+}
+
+.hero__credit {
+    margin-top: 12px;
+    padding-right: 5px;
+    color: var(--color-muted);
+    font-size: 0.6875rem;
+    font-style: italic;
+    line-height: 13px;
+    text-align: right;
+}
+
+/* ---- Sections : derniers livres et fonctionnement ------------------------ */
+
+.section {
+    padding: 80px 0;
+}
+
+.section--light {
+    padding-bottom: 64px;
+    background-color: var(--color-page);
+}
+
+.section--alt {
+    background-color: var(--color-header);
+}
+
+.section__title {
+    color: var(--color-text);
+    font-family: var(--font-title);
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 43px;
+    text-align: center;
+}
+
+.section__lead {
+    max-width: 397px;
+    margin: 24px auto 0;
+    font-weight: 300;
+    text-align: center;
+}
+
+.section__empty {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.section__action {
+    display: flex;
+    justify-content: center;
+    margin-top: 48px;
+}
+
+.section__action .btn {
+    width: 218px;
+    padding: 0;
+}
+
+.book-grid--home {
+    margin-top: 80px;
+}
+
+/* ---- Comment ça marche ? ------------------------------------------------- */
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 215px);
+    justify-content: center;
+    gap: 36px;
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.steps__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 139px;
+    padding: 0 20px;
+    border-radius: 10px;
+    background-color: var(--color-white);
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+/* Marges ajustées pour couper les deux premiers textes comme sur la maquette */
+.steps__item:first-child {
+    padding: 0 40px;
+}
+
+.steps__item:nth-child(2) {
+    padding: 0 18px;
+}
+
+/* ---- Bandeau photo ------------------------------------------------------- */
+
+.band {
+    display: block;
+}
+
+.band__image {
+    width: 100%;
+    max-width: none;
+    height: 230px;
+    object-fit: cover;
+}
+
+/* ---- Nos valeurs --------------------------------------------------------- */
+
+.values {
+    padding: 80px 0 90px;
+}
+
+/* Sur 1440 px, le bloc commence à 542 px du bord gauche, puis il suit le centre de la page */
+.values__inner {
+    width: 462px;
+    margin-left: calc(50% - 720px + 542px);
+}
+
+.values__title {
+    margin-bottom: 29px;
+    text-align: left;
+}
+
+.values__inner p {
+    max-width: 392px;
+    font-weight: 300;
+}
+
+.values__inner p + p {
+    margin-top: 17px;
+}
+
+/* Signature à gauche, cœur à droite */
+.values__footer {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    height: 102px;
+    margin-top: 21px;
+}
+
+/* ".values" devant : cette règle doit l'emporter sur ".values__inner p" */
+.values .values__signature {
+    margin-top: 16px;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    font-style: italic;
+    line-height: 15px;
+}
+
+.values__heart {
+    width: 120px;
+    height: 102px;
+}

@@ -1,0 +1,231 @@
+/* ==========================================================================
+   Tom Troc - styles de base
+   Variables, remise à zéro, typographie, composants partagés et accessibilité.
+   Les dimensions viennent de la maquette Figma, écran de 1440 px de large.
+   Tailles de texte en rem : 1rem = 16 px (0.875rem = 14 px, 0.75rem = 12 px).
+   ========================================================================== */
+
+/* Pour changer une couleur du site, il suffit de modifier sa variable ici */
+:root {
+    /* Couleurs principales */
+    --color-green: #00ac66;
+    --color-green-dark: #006d41;      /* bouton au survol */
+    --color-green-light: #6dc5a1;     /* étiquette "disponible" */
+    --color-red: #c56d6d;             /* étiquette "non dispo." */
+    --color-black: #000000;           /* titres */
+    --color-text: #292929;            /* texte courant */
+    --color-muted: #a6a6a6;           /* texte secondaire */
+    --color-white: #ffffff;
+    --color-page: #faf9f7;            /* fond des pages */
+    --color-header: #f5f3ef;          /* fond du header */
+
+    /* Champs et traits */
+    --color-field: #edf2f6;           /* champs et lignes grises sur une carte blanche */
+    --color-border: #f0f0f0;          /* contour des champs, traits des tableaux */
+    --color-separator: #e5e3e0;       /* trait vertical du menu */
+
+    /* Erreurs et confirmations */
+    --color-danger: #cb2d2d;          /* lien "Supprimer" et messages d'erreur */
+    --color-danger-text: #9c2020;
+    --color-danger-background: #fdf0f0;
+    --color-success-background: #e8f6ef;
+
+    /* Polices : Inter pour les textes, Playfair Display pour les titres */
+    --font-text: "Inter", Arial, Helvetica, sans-serif;
+    --font-title: "Playfair Display", Georgia, "Times New Roman", serif;
+
+    /* Dimensions */
+    --container-width: 1140px;
+    --header-height: 80px;
+    --footer-height: 61px;
+}
+
+/* ---- Remise à zéro ------------------------------------------------------- */
+
+/* Les largeurs et hauteurs incluent les marges intérieures et les bordures */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* En colonne et sur toute la hauteur : le footer reste en bas, même sur une page courte */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--color-page);
+    color: var(--color-text);
+    font-family: var(--font-text);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.21;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+    margin: 0;
+}
+
+ul {
+    padding: 0;
+    list-style: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+}
+
+/* ---- Typographie --------------------------------------------------------- */
+
+/* Titre principal d'une page */
+.page-title,
+.error-page h1 {
+    color: var(--color-black);
+    font-family: var(--font-title);
+    font-size: 2.25rem;
+    font-weight: 400;
+    line-height: 48px;
+}
+
+/* Petit titre en majuscules ("Description", "Propriétaire", "Bibliothèque") */
+.label-title {
+    color: var(--color-text);
+    font-family: var(--font-text);
+    font-size: 0.5rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 10px;
+    text-transform: uppercase;
+}
+
+/* ---- Mise en page -------------------------------------------------------- */
+
+/* Contenu centré, avec une marge de 24 px sur les petits écrans */
+.container {
+    width: min(100% - 48px, var(--container-width));
+    margin-right: auto;
+    margin-left: auto;
+}
+
+/* Le contenu prend toute la place disponible entre le header et le footer */
+.main {
+    flex: 1 0 auto;
+}
+
+/* ---- Composants partagés ------------------------------------------------- */
+
+/* Lien souligné ("Éditer", "Supprimer", "Inscrivez-vous"...) */
+.link {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+}
+
+.link:hover {
+    text-decoration-thickness: 2px;
+}
+
+.link--danger {
+    color: var(--color-danger);
+}
+
+/* Carte blanche aux coins arrondis */
+.card {
+    border-radius: 20px;
+    background-color: var(--color-white);
+}
+
+/* Photo de profil ronde */
+.avatar {
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Étiquette de disponibilité (cartes des livres et tableau) */
+.tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 71px;
+    height: 18px;
+    padding: 0 8px;
+    border-radius: 999px;
+    color: var(--color-white);
+    font-size: 0.5547rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.tag--available {
+    background-color: var(--color-green-light);
+}
+
+.tag--unavailable {
+    background-color: var(--color-red);
+}
+
+/* ---- Accessibilité ------------------------------------------------------- */
+
+/* Contour visible quand on navigue au clavier */
+:focus-visible {
+    outline: 3px solid var(--color-text);
+    outline-offset: 2px;
+}
+
+/* Texte invisible à l'écran mais lu par les lecteurs d'écran */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+/* Lien "Aller au contenu" : visible seulement quand il reçoit le focus au clavier */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    z-index: 100;
+    padding: 12px 16px;
+    background-color: var(--color-white);
+    color: var(--color-text);
+    font-weight: 700;
+}
+
+.skip-link:focus {
+    top: 16px;
+}
+
+/* ---- Pages d'erreur ------------------------------------------------------ */
+
+.error-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 120px 0;
+    text-align: center;
+}
+
+/* Détail technique, affiché en mode debug seulement */
+.error-page pre {
+    max-width: 100%;
+    overflow-x: auto;
+    text-align: left;
+}

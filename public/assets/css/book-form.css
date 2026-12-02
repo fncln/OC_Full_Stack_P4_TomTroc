@@ -1,0 +1,85 @@
+/* ==========================================================================
+   Tom Troc - ajout, modification et suppression d'un livre
+   Grande carte blanche : photo à gauche, champs à droite.
+   ========================================================================== */
+
+.book-form-page {
+    padding: 38px 0 92px;
+}
+
+/* Lien "retour", précédé de la flèche de la maquette */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    line-height: 17px;
+    text-decoration: none;
+}
+
+.back-link::before {
+    content: "";
+    width: 9px;
+    height: 8px;
+    background: url("../img/icon-arrow-back.svg") no-repeat center / contain;
+}
+
+.book-form-page .page-title {
+    margin-top: 22px;
+}
+
+.book-form {
+    display: grid;
+    grid-template-columns: 488fr 435fr;
+    gap: 118px;
+    margin-top: 24px;
+    padding: 56px 50px 68px;
+    border-radius: 20px;
+    background-color: var(--color-white);
+}
+
+/* ---- Colonne de gauche : photo ------------------------------------------- */
+
+.book-form__cover {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+/* "Modifier la photo" ou "Ajouter une photo", à droite sous la photo */
+.book-form__photo .link {
+    display: block;
+    margin-top: 23px;
+    font-size: 0.75rem;
+    text-align: right;
+}
+
+/* ---- Colonne de droite : champs ------------------------------------------ */
+
+.book-form__fields .btn {
+    width: 322px;
+    max-width: 100%;
+    margin-top: 44px;
+}
+
+/* ---- Suppression d'un livre (page absente de la maquette) ---------------- */
+
+.book-delete {
+    padding: 90px 0 80px;
+}
+
+.book-delete__text {
+    max-width: 560px;
+    margin-top: 24px;
+    font-size: 1rem;
+    line-height: 24px;
+}
+
+.book-delete__form {
+    display: flex;
+    gap: 16px;
+    margin-top: 32px;
+}
